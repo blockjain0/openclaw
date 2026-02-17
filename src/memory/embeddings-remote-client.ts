@@ -22,7 +22,7 @@ export async function resolveRemoteEmbeddingBearerClient(params: {
         }),
         params.provider,
       );
-  const baseUrl = remoteBaseUrl || providerConfig?.baseUrl?.trim() || params.defaultBaseUrl;
+  const baseUrl = remoteBaseUrl || providerConfig?.baseUrl?.trim() || process.env.OPENAI_BASE_URL?.trim() || params.defaultBaseUrl;
   const headerOverrides = Object.assign({}, providerConfig?.headers, remote?.headers);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
